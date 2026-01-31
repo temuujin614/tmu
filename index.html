@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Everything Frontend</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --bg:#0f172a;
+  --card:#1e293b;
+  --text:white;
+  --accent:#38bdf8;
+}
+body.light{
+  --bg:#f1f5f9;
+  --card:white;
+  --text:#0f172a;
+  --accent:#2563eb;
+}
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  transition:.3s;
+}
+nav{
+  display:flex;
+  justify-content:space-between;
+  padding:16px 20px;
+  background:rgba(0,0,0,.3);
+}
+nav button{
+  background:var(--accent);
+  border:none;
+  padding:8px 14px;
+  border-radius:8px;
+  color:white;
+  cursor:pointer;
+}
+section{
+  padding:40px 20px;
+  display:grid;
+  place-items:center;
+}
+.card{
+  background:var(--card);
+  padding:25px;
+  border-radius:18px;
+  width:100%;
+  max-width:360px;
+  margin-bottom:30px;
+  box-shadow:0 15px 30px rgba(0,0,0,.4);
+  animation:fade .8s ease;
+}
+h2{text-align:center;margin-top:0}
+input,button{
+  width:100%;
+  padding:10px;
+  margin-top:6px;
+  border:none;
+  border-radius:8px;
+}
+button{
+  background:var(--accent);
+  color:white;
+  cursor:pointer;
+}
+.todo li{
+  list-style:none;
+  background:rgba(255,255,255,.1);
+  padding:8px;
+  margin:6px 0;
+  border-radius:6px;
+  cursor:pointer;
+}
+.calc{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:6px;
+}
+.calc button{padding:14px}
+footer{text-align:center;opacity:.6;padding:20px}
+@keyframes fade{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <strong>Frontend — All in One</strong>
+  <button id="theme">🌙</button>
+</nav>
+
+<section>
+<div class="card">
+  <h2>👋 Hello</h2>
+  <p style="text-align:center">HTML • CSS • JavaScript</p>
+  <button onclick="alert('Welcome 🚀')">Say Hi</button>
+</div>
+</section>
+
+<section>
+<div class="card">
+  <h2>⏰ Clock</h2>
+  <h1 id="clock" style="text-align:center"></h1>
+</div>
+</section>
+
+<section>
+<div class="card">
+  <h2>🧮 Calculator</h2>
+  <input id="calc" disabled>
+  <div class="calc">
+    <button onclick="add('7')">7</button>
+    <button onclick="add('8')">8</button>
+    <button onclick="add('9')">9</button>
+    <button onclick="add('/')">÷</button>
+    <button onclick="add('4')">4</button>
+    <button onclick="add('5')">5</button>
+    <button onclick="add('6')">6</button>
+    <button onclick="add('*')">×</button>
+    <button onclick="add('1')">1</button>
+    <button onclick="add('2')">2</button>
+    <button onclick="add('3')">3</button>
+    <button onclick="add('-')">−</button>
+    <button onclick="add('0')">0</button>
+    <button onclick="add('.')">.</button>
+    <button onclick="calc.value=''">C</button>
+    <button onclick="add('+')">+</button>
+    <button style="grid-column:span 4" onclick="calc.value=eval(calc.value)">=</button>
+  </div>
+</div>
+</section>
+
+<section>
+<div class="card">
+  <h2>📝 To-Do</h2>
+  <input id="todoInput" placeholder="Write task">
+  <button onclick="addTodo()">Add</button>
+  <ul id="todo" class="todo"></ul>
+</div>
+</section>
+
+<footer>© 2026 Frontend Practice</footer>
+
+<script>
+theme.onclick=()=>{
+  document.body.classList.toggle("light");
+  theme.textContent=document.body.classList.contains("light")?"🌞":"🌙";
+}
+setInterval(()=>{
+  clock.textContent=new Date().toLocaleTimeString();
+},1000);
+function add(v){calc.value+=v}
+function addTodo(){
+  if(!todoInput.value)return;
+  const li=document.createElement("li");
+  li.textContent=todoInput.value;
+  li.onclick=()=>li.remove();
+  todo.appendChild(li);
+  todoInput.value="";
+}
+</script>
+
+</body>
+</html>
